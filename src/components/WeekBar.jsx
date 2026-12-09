@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useLang } from "../hooks/useLang.jsx";
 
 const LOAD = { muscle: 60, cut: 40, general: 30 };
-const PLATE_H = [110, 100, 92, 84, 76, 68, 60];
+const PLATE_H = [104, 96, 88, 80, 72, 64, 56];
 
 export default function WeekBar() {
   const { t } = useLang();
@@ -32,18 +32,29 @@ export default function WeekBar() {
   const plateNodes = [];
   for (let i = 0; i < plates; i += 1) {
     const h = PLATE_H[i];
-    const side = i % 2 === 0 ? -1 : 1;
-    const step = Math.floor(i / 2);
-    const x = side < 0 ? 152 - step * 26 : 848 + step * 26;
+    const offset = i * 16;
+    const y = 70 - h / 2 + sag * 0.1;
     plateNodes.push(
       <rect
-        key={i}
+        key={`l${i}`}
         className="bar__plate"
-        x={x - 12}
-        y={70 - h / 2 + sag * 0.12}
-        width="24"
+        x={108 + offset}
+        y={y}
+        width="12"
         height={h}
-        rx="3"
+        rx="2"
+        style={{ transition: "y .45s var(--ease), height .45s var(--ease)" }}
+      />
+    );
+    plateNodes.push(
+      <rect
+        key={`r${i}`}
+        className="bar__plate"
+        x={880 - offset}
+        y={y}
+        width="12"
+        height={h}
+        rx="2"
         style={{ transition: "y .45s var(--ease), height .45s var(--ease)" }}
       />
     );
@@ -74,7 +85,7 @@ export default function WeekBar() {
             fill="none"
             style={{ transition: "d .5s var(--ease)" }}
           />
-          <path className="bar__sleeve" d="M40 70 h70 M890 70 h70" />
+          <path className="bar__sleeve" d="M40 70 h60 M900 70 h60" />
           {plateNodes}
           <text className="bar__load" x="915" y="168" textAnchor="middle">
             {total}
