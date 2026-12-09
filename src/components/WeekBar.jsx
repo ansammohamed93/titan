@@ -76,10 +76,10 @@ export default function WeekBar() {
           />
           <path className="bar__sleeve" d="M40 70 h70 M890 70 h70" />
           {plateNodes}
-          <text className="bar__load" x="876" y="168" textAnchor="middle">
+          <text className="bar__load" x="915" y="168" textAnchor="middle">
             {total}
           </text>
-          <text className="bar__unit" x="876" y="192" textAnchor="middle">
+          <text className="bar__unit" x="915" y="192" textAnchor="middle">
             {t.common.currency === "ج.م" ? "كجم في الأسبوع" : "kg this week"}
           </text>
         </svg>
@@ -103,7 +103,7 @@ export default function WeekBar() {
         <p className="bar__line" dir="auto">
           {plates === 0 ? plan.hint : `${plates} ${plan.stats.sessions} · ${dayLabels.join(" · ")}`}
         </p>
-        {full && <p className="bar__full">{plan.weekLabel}</p>}
+        {full && <p className="bar__full">{plan.full}</p>}
         <a
           className={plates ? "bar__send" : "bar__send is-off"}
           href={plates ? `${site.whatsapp}?text=${encodeURIComponent(message)}` : undefined}

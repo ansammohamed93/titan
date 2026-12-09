@@ -17,7 +17,7 @@ export const content = {
     "themeToLight": "Light mode",
     "menu": "Menu",
     "currency": "EGP",
-  "mail": "Email"
+    "mail": "Email"
   },
   "nav": {
     "home": "Home",
@@ -140,7 +140,7 @@ export const content = {
     ],
     "weekLabel": "Week one",
     "paletteLabel": "Sessions",
-    "hint": "Drag a session onto a day, or pick it and press + under the day.",
+    "hint": "Tap the days you train. The bar takes the weight.",
     "days": [
       {
         "id": "sat",
@@ -290,7 +290,8 @@ export const content = {
     },
     "waIntro": "Hi Titan, this is the training week I built on the site:",
     "waGoal": "Goal",
-    "waTotal": "Total"
+    "waTotal": "Total",
+    "full": "Full week"
   },
   "coaches": {
     "index": "03",
