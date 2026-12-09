@@ -1,0 +1,202 @@
+.page {
+  padding-block: clamp(1.8rem, 4vw, 3rem) clamp(2.4rem, 6vw, 4rem);
+}
+
+.page__head {
+  max-width: 46rem;
+  margin-bottom: clamp(1.6rem, 4vw, 2.6rem);
+}
+
+.page__head h1 {
+  font-size: clamp(1.9rem, 4.6vw, 3rem);
+  margin-top: 0.6rem;
+}
+
+.page__lead {
+  color: var(--text-soft);
+  margin-top: 0.9rem;
+  font-size: 1rem;
+}
+
+.page__meta {
+  margin-top: 0.7rem;
+}
+
+.page__head .btn {
+  margin-top: 1.4rem;
+}
+
+.page__note {
+  margin-top: 1.4rem;
+  max-width: 42rem;
+  line-height: 1.8;
+}
+
+.crumb {
+  margin-bottom: 1.2rem;
+  color: var(--text-soft);
+}
+
+.crumb a:hover {
+  color: var(--lime);
+}
+
+.team {
+  display: grid;
+  gap: 1.6rem;
+}
+
+.team__link {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 1.6rem;
+  align-items: start;
+  border-top: 1px solid var(--line);
+  padding-top: 1.4rem;
+}
+
+.team__link img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.05);
+  transition: filter 0.4s var(--ease);
+}
+
+.team__link:hover img {
+  filter: none;
+}
+
+.team__name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.3rem;
+}
+
+.team__role {
+  color: var(--lime);
+  font-size: 0.9rem;
+  margin-top: 0.2rem;
+}
+
+.team__bio {
+  color: var(--text-soft);
+  margin-top: 0.7rem;
+  max-width: 36rem;
+}
+
+.team__tags {
+  margin-top: 0.9rem;
+}
+
+.coach {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: clamp(1.4rem, 4vw, 3rem);
+  align-items: start;
+  padding-bottom: 2.4rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.coach__photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.coach h1 {
+  font-size: clamp(1.9rem, 4.4vw, 2.9rem);
+}
+
+.coach__role {
+  color: var(--lime);
+  margin-top: 0.4rem;
+}
+
+.coach__bio {
+  color: var(--text-soft);
+  margin-top: 1rem;
+  max-width: 34rem;
+}
+
+.coach__tags {
+  margin: 1.2rem 0 1.6rem;
+}
+
+.also {
+  margin-top: 2.4rem;
+}
+
+.also__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+.also__card {
+  border: 1px solid var(--line);
+  padding: 1.1rem;
+  transition: border-color 0.2s var(--ease);
+}
+
+.also__card:hover {
+  border-color: var(--lime);
+}
+
+.also__card img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  filter: grayscale(1);
+  margin-bottom: 0.6rem;
+}
+
+.also__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.also__meta {
+  margin-top: 0.3rem;
+}
+
+.plan__badge {
+  color: var(--lime);
+  margin-bottom: 0.4rem;
+}
+
+.contactbox {
+  border: 1px solid var(--line);
+  padding: clamp(1.4rem, 4vw, 2.4rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.4rem;
+}
+
+.contactbox .contacts__btn {
+  width: 3.4rem;
+  height: 3.4rem;
+}
+
+.contactbox__city {
+  color: var(--text-soft);
+}
+
+@media (max-width: 900px) {
+  .team__link,
+  .coach {
+    grid-template-columns: 1fr;
+  }
+
+  .team__link img {
+    max-width: 220px;
+  }
+
+  .also__grid {
+    grid-template-columns: 1fr;
+  }
+}
