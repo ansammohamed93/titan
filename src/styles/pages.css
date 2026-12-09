@@ -193,7 +193,8 @@
   }
 
   .team__link img {
-    max-width: 220px;
+    width: 100%;
+    max-width: 320px;
   }
 
   .also__grid {
