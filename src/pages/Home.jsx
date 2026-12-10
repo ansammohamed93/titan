@@ -4,30 +4,27 @@ import { usePageTitle } from "../hooks/usePageTitle.js";
 import WeekBar from "../components/WeekBar.jsx";
 import Reveal from "../components/Reveal.jsx";
 import "../styles/home.css";
+import LightHero from "../hero/LightHero.jsx";
+import { site } from "../hero/titan.js";
+import { useTheme } from "../hooks/useTheme.jsx";
+import "../hero/titan.css";
 
 const base = import.meta.env.BASE_URL;
 
 export default function Home() {
-  const { t } = useLang();
+  const { t, dir } = useLang();
+  const { isDark } = useTheme();
   usePageTitle(null);
   const hero = t.hero;
 
   return (
     <main id="main">
-      <section className="hero">
-        <div className="wrap">
-          <p className="hero__tag">
-            <span className="mono">01</span>
-            {t.common.city}
-          </p>
-          <h1 className="hero__title">
-            {hero.title}
-            <span className="hero__accent">{hero.titleAccent}</span>
-          </h1>
-          <p className="hero__text">{hero.text}</p>
-          <WeekBar />
-        </div>
-      </section>
+      <LightHero site={site} dark={isDark} rtl={dir === "rtl"}>
+        <p className="hero__tag"><span className="mono">01</span>{t.common.city}</p>
+        <h1 className="hero__title">{hero.title}<span className="hero__accent">{hero.titleAccent}</span></h1>
+        <p className="hero__text">{hero.text}</p>
+      </LightHero>
+      <div className="wrap"><WeekBar /></div>
 
       <section className="band">
         <div className="wrap">
