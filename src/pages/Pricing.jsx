@@ -29,7 +29,7 @@ export default function Pricing() {
                   <li key={f}>{f}</li>
                 ))}
               </ul>
-              <Link to="/contact" className="plan__cta">{plan.cta}</Link>
+              <Link to="/contact" className={i === 1 ? "plan__cta btn" : "plan__cta btn btn--plain"}>{plan.cta}</Link>
             </div>
           ))}
         </div>
