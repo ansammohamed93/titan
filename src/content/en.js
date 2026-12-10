@@ -480,7 +480,7 @@ export const content = {
     "contactTitle": "Contact",
     "hoursTitle": "Hours",
     "rights": "All rights reserved.",
-    "credit": "Designed and developed by {name}"
+    "credit": "تصميم وتطوير: {name}"
   },
   "site": {
     "whatsapp": "https://wa.me/201153982442",
