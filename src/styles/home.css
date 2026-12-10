@@ -369,13 +369,13 @@
   margin-block-start: 1.4rem;
 }
 
-.btn--plain {
+.plan .btn--plain {
   background: transparent;
   color: var(--text);
   border: 1px solid var(--line);
 }
 
-.btn--plain:hover {
+.plan .btn--plain:hover {
   border-color: var(--lime);
 }
 
