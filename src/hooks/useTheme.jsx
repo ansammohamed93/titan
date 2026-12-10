@@ -5,8 +5,8 @@ const STORE_KEY = "titan:theme";
 
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => {
-    if (typeof window === "undefined") return "dark";
-    return window.localStorage.getItem(STORE_KEY) || "dark";
+    if (typeof window === "undefined") return "light";
+    return window.localStorage.getItem(STORE_KEY) || "light";
   });
 
   useEffect(() => {
