@@ -297,7 +297,7 @@ export const content = {
     "index": "03",
     "eyebrow": "Coaches",
     "title": "People who coach, not just count reps",
-    "subtitle": "Every coach is certified and owns a small group. You know who is training you from day one.",
+    "subtitle": "Every coach owns a small group. You know who is training you from day one.",
     "expLabel": "Experience",
     "years": "years",
     "items": [
