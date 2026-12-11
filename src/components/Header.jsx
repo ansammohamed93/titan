@@ -39,7 +39,7 @@ export default function Header() {
     <header className={`header ${scrolled ? "is-solid" : ""} ${overHero ? "is-over" : ""}`.trim()} ref={ref}>
       <div className="container header__in">
         <Link to="/" className="header__brand" onClick={() => setOpen(false)}>
-          <span className="header__mark" aria-hidden="true" />
+          <svg className="header__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M1 1h22v7h-7.6v15h-6.8V8H1z" /></svg>
           <span className="header__name">
             <strong>{t.common.name}</strong>
             <small>{t.common.suffix}</small>

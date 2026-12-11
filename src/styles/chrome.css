@@ -10,7 +10,7 @@
 .header.is-solid { background: var(--bg); border-block-end-color: var(--line); }
 .header__in { display: flex; align-items: center; justify-content: space-between; gap: 20px; width: 100%; }
 .header__brand { display: flex; align-items: center; gap: 10px; }
-.header__mark { width: 26px; height: 26px; background: var(--volt); clip-path: polygon(0 0, 100% 0, 100% 34%, 62% 34%, 62% 100%, 38% 100%, 38% 34%, 0 34%); }
+.header__mark { width: 26px; height: 26px; flex: 0 0 26px; display: block; fill: var(--volt); background: none; clip-path: none; }
 .header__in { position: relative; z-index: 5; }
 .header__name { display: flex; align-items: center; gap: 9px; line-height: 1.2; position: relative; z-index: 6; }
 .header__name strong { font-family: "Almarai", "IBM Plex Sans Arabic", var(--font-display); font-size: 1.15rem; font-weight: 600; letter-spacing: 0; line-height: 1.45; white-space: nowrap; position: relative; z-index: 7; width: max-content; min-width: max-content; padding-block: 2px; }

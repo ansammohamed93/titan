@@ -56,11 +56,12 @@ export const MOSAIC = [
   { id: "barbell", src: img("barbell"), shift: 60, ratio: "wide" },
 ];
 
+// Placeholder contact block. A buyer changes these five lines and the whole site follows.
 export const SITE = {
-  phone: "+20 115 398 2442",
-  phoneHref: "tel:+201153982442",
-  whatsapp: "https://wa.me/201153982442",
-  order: "https://wa.me/201153982442?text=",
-  email: "ansammohamed93@gmail.com",
+  phone: "+20 100 000 0000",
+  phoneHref: "tel:+201000000000",
+  whatsapp: "https://wa.me/201000000000",
+  order: "https://wa.me/201000000000?text=",
+  email: "hello@example.com",
   map: "https://maps.google.com/?q=Smouha,+Alexandria,+Egypt",
 };
