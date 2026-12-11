@@ -41,7 +41,7 @@
     background: var(--bg); color: var(--text);
     border-block-end: 1px solid var(--line);
     padding: 8px var(--gutter) 22px;
-    transform: translateY(-110%); transition: transform .35s var(--ease);
+    transform: translateY(calc(-100% - var(--header-h))); transition: transform .35s var(--ease);
     pointer-events: none;
   }
   .header__nav.is-open { transform: none; pointer-events: auto; }
