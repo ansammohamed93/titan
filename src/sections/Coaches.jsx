@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import Parallax from "../motion/Parallax.jsx";
 import Reveal from "../components/Reveal.jsx";
 import { COACHES } from "../content/data.js";
 import { useLang } from "../hooks/useLang.jsx";
@@ -21,9 +20,9 @@ export default function Coaches() {
           {COACHES.map((coach, i) => (
             <Reveal key={coach.id} delay={i * 80}>
               <Link to={`/coaches/${coach.id}`} className="coachcard">
-                <Parallax className="coachcard__frame" shift={54}>
-                  <img src={coach.photo} alt={c.items ? "" : ""} loading="lazy" decoding="async" />
-                </Parallax>
+                <span className="coachcard__frame" aria-hidden="true">
+                  <span className={`coachcard__glyph coachcard__glyph--${i}`} />
+                </span>
                 <span className="coachcard__body">
                   <strong>{c.names[coach.id]}</strong>
                   <small>{c.role[coach.id]}</small>

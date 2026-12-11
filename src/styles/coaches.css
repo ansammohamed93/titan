@@ -13,3 +13,9 @@
 .coachcard__arrow { position: absolute; inset-block-start: 12px; inset-inline-end: 12px; width: 32px; height: 32px; display: grid; place-items: center; background: var(--volt); color: var(--volt-ink); font-size: .9rem; opacity: 0; transform: translateY(-6px); transition: all .3s var(--ease); }
 .coachcard:hover .coachcard__arrow { opacity: 1; transform: none; }
 @media (max-width: 820px) { .coaches__grid { grid-template-columns: 1fr 1fr; } .coaches__grid > *:last-child { grid-column: 1 / -1; } }
+
+/* الكوتش بلا صورة شخصية: الاسم والدور بس، والرمز بيحمل اللون. */
+.coachcard__frame { display: grid; place-items: center; background: var(--bg-2); border: 1px solid var(--line); }
+.coachcard__glyph { width: 44%; aspect-ratio: 1; border-radius: 50%; background: var(--text); opacity: .08; }
+.coachcard__glyph--1 { border-radius: 2px; transform: rotate(45deg) scale(.86); }
+.coachcard__glyph--2 { clip-path: polygon(50% 0, 100% 100%, 0 100%); border-radius: 0; }

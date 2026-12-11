@@ -44,7 +44,6 @@ export default function Program() {
 
       <div className="container detail__foot">
         <Link to={`/coaches/${coach.id}`} className="coachlink">
-          <img src={coach.photo} alt="" loading="lazy" />
           <span>
             <small>{t.pages.program.coach}</small>
             <strong>{t.coaches.names[coach.id]}</strong>

@@ -14,7 +14,7 @@ export default function Coach() {
     <div className="page">
       <div className="container coachdetail">
         <Reveal className="coachdetail__photo">
-          <img src={coach.photo} alt="" />
+          <img src={PROGRAMS.find((p) => p.id === coach.programs[0]).photo} alt="" />
         </Reveal>
         <Reveal delay={80} className="coachdetail__body">
           <Link className="backlink" to="/coaches">← {t.pages.coach.back}</Link>

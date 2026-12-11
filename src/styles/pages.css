@@ -36,7 +36,6 @@
 .split li { padding-block: 13px; border-block-end: 1px solid var(--line); font-family: var(--font-mono); font-size: .84rem; }
 .detail__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding-block-end: clamp(30px, 5vw, 60px); }
 .coachlink { display: flex; align-items: center; gap: 14px; }
-.coachlink img { width: 58px; height: 58px; object-fit: cover; border-radius: 50%; }
 .coachlink span { display: grid; }
 .coachlink small { font-family: var(--font-mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .coachlink strong { font-size: .98rem; }
