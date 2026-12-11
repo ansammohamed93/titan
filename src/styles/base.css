@@ -70,3 +70,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .skip { position: absolute; inset-inline-start: -9999px; }
 .skip:focus { inset-inline-start: 12px; top: 12px; z-index: 99; background: var(--volt); color: var(--volt-ink); padding: 10px 16px; }
+
+/* Arabic must never be letter-spaced or uppercased: tracking pulls the joins
+   apart and the word stops reading as a word. Latin fragments opt back in
+   with .latin. */
+[lang="ar"] *:not(.latin) { letter-spacing: normal !important; text-transform: none !important; }
