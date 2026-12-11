@@ -1,0 +1,14 @@
+import puppeteer from "puppeteer-core";
+import { setTimeout as delay } from "node:timers/promises";
+const b = await puppeteer.launch({ executablePath: "/usr/bin/google-chrome", headless: true, args: ["--no-sandbox","--disable-dev-shm-usage","--hide-scrollbars"] });
+const p = await b.newPage();
+await p.setViewport({ width: 1440, height: 900 });
+await p.evaluateOnNewDocument(() => { localStorage.setItem("titan:lang","ar"); localStorage.setItem("titan:theme","light"); });
+await p.goto("https://ansammohamed93.github.io/titan/", { waitUntil: "networkidle2" });
+await p.evaluate(async () => { await Promise.race([document.fonts.ready, new Promise(r=>setTimeout(r,2500))]); });
+await p.evaluate(() => Promise.all([...document.images].map(i => i.complete ? 1 : new Promise(r => { i.onload = r; i.onerror = r; }))));
+await p.evaluate(() => window.scrollTo(0, 1400));
+await delay(2000);
+await p.screenshot({ path: "/tmp/live-hero2.png" });
+console.log(await p.evaluate(() => [...document.images].slice(0,4).map(i => [i.currentSrc.split("/").pop(), i.complete, i.naturalWidth])));
+await b.close();
