@@ -11,8 +11,8 @@
 @keyframes wordUp { to { transform: translate3d(0, 0, 0); } }
 .words__mask:not(:last-child)::after { content: " "; }
 
-.marquee { overflow: hidden; direction: ltr; }
-.marquee__track { display: flex; width: max-content; animation: marqueeRun var(--speed, 34s) linear infinite; }
+.marquee { overflow: clip; direction: ltr; }
+.marquee__track { display: flex; width: max-content; will-change: transform; animation: marqueeRun var(--speed, 34s) linear infinite; }
 .marquee__run { display: flex; }
 .marquee__item { display: inline-flex; align-items: center; gap: clamp(18px, 3vw, 40px); padding-inline: clamp(9px, 1.5vw, 20px); white-space: nowrap; }
 .marquee__dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .5; }
