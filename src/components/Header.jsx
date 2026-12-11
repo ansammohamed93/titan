@@ -1,84 +1,68 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useLang } from "../hooks/useLang.jsx";
 import { useTheme } from "../hooks/useTheme.jsx";
+import { useScrolled } from "../hooks/useScrolled.js";
 
-const links = [
-  ["/", "home"],
-  ["/programs", "programs"],
-  ["/coaches", "coaches"],
-  ["/pricing", "pricing"],
-  ["/reviews", "reviews"],
-  ["/contact", "join"],
+const ROUTES = [
+  ["home", "/"], ["programs", "/programs"], ["coaches", "/coaches"],
+  ["pricing", "/pricing"], ["schedule", "/schedule"], ["visit", "/visit"],
 ];
 
 export default function Header() {
   const { t, toggle } = useLang();
   const { isDark, toggle: toggleTheme } = useTheme();
+  const scrolled = useScrolled(20);
   const [open, setOpen] = useState(false);
+  const ref = useRef(null);
   const { pathname } = useLocation();
+  const overHero = pathname === "/" && !scrolled;
+
+  useEffect(() => {
+    if (!open) return;
+    const close = () => setOpen(false);
+    const onKey = (e) => { if (e.key === "Escape") close(); };
+    const onDown = (e) => { if (ref.current && !ref.current.contains(e.target)) close(); };
+    window.addEventListener("scroll", close, { passive: true });
+    window.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      window.removeEventListener("scroll", close);
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, [open]);
 
   useEffect(() => setOpen(false), [pathname]);
 
   return (
-    <header className="head">
-      <div className="head__in">
-        <Link to="/" className="mark">
-          <span className="mark__name">{t.common.studioName}</span>
-          <span className="mark__suf">{t.common.suffix}</span>
+    <header className={`header ${scrolled ? "is-solid" : ""} ${overHero ? "is-over" : ""}`.trim()} ref={ref}>
+      <div className="container header__in">
+        <Link to="/" className="header__brand" onClick={() => setOpen(false)}>
+          <span className="header__mark" aria-hidden="true" />
+          <span className="header__name">
+            <strong>{t.common.name}</strong>
+            <small>{t.common.suffix}</small>
+          </span>
         </Link>
 
-        <nav className="head__nav">
-          {links.map(([to, key]) => (
-            <NavLink key={to} to={to} end={to === "/"} className="head__link">
-              {t.nav[key]}
-            </NavLink>
+        <nav className={`header__nav ${open ? "is-open" : ""}`}>
+          {ROUTES.map(([key, to]) => (
+            <NavLink key={to} to={to} end={to === "/"} className="header__link">{t.nav[key]}</NavLink>
           ))}
         </nav>
 
-        <div className="head__tools">
-          <button type="button" className="tool" onClick={toggle} aria-label={t.common.langLabel}>
-            {t.common.langLabel}
+        <div className="header__tools">
+          <button type="button" className="tool" onClick={toggle} aria-label={t.common.langLabel}>{t.common.langLabel}</button>
+          <button type="button" className="tool tool--icon" onClick={toggleTheme} aria-label={isDark ? t.common.themeLight : t.common.themeDark}>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+              {isDark ? <><circle cx="12" cy="12" r="4.2" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19" /></> : <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />}
+            </svg>
           </button>
-          <button
-            type="button"
-            className="tool tool--icon"
-            onClick={toggleTheme}
-            aria-label={isDark ? t.common.themeToLight : t.common.themeToDark}
-          >
-            {isDark ? (
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="4.2" />
-                <path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" />
-              </svg>
-            ) : (
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M20 14.6A8.4 8.4 0 0 1 9.4 4a8.4 8.4 0 1 0 10.6 10.6Z" />
-              </svg>
-            )}
-          </button>
-          <Link to="/contact" className="head__cta">
-            {t.common.join}
-          </Link>
-          <button
-            type="button"
-            className="head__menu"
-            aria-expanded={open}
-            aria-label={t.common.menu}
-            onClick={() => setOpen((v) => !v)}
-          >
-            <span />
-            <span />
+          <button type="button" className="header__burger" onClick={() => setOpen((o) => !o)} aria-label={open ? t.common.close : t.common.menu} aria-expanded={open}>
+            <span /><span />
           </button>
         </div>
-      </div>
-
-      <div className={open ? "drawer is-open" : "drawer"}>
-        {links.map(([to, key]) => (
-          <NavLink key={to} to={to} end={to === "/"} className="drawer__link">
-            {t.nav[key]}
-          </NavLink>
-        ))}
       </div>
     </header>
   );

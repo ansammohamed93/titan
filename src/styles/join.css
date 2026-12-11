@@ -1,0 +1,5 @@
+.join { background: var(--volt); color: var(--volt-ink); padding-block: clamp(40px, 6vw, 74px); }
+.join__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+.join__copy h2 { font-size: clamp(1.8rem, 4.2vw, 3.2rem); }
+.join__copy p { margin-block-start: 8px; font-size: .95rem; opacity: .78; max-width: 42ch; }
+.join .btn--dark { background: var(--ink); color: var(--on-ink); }

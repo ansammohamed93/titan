@@ -1,13 +1,17 @@
-import { copyFileSync, mkdirSync } from "node:fs";
+// Pages serves 404.html for any path it does not have a folder for, so every
+// real route gets a folder with its own index.html and answers 200.
+import { copyFileSync, mkdirSync, readFileSync } from "node:fs";
 
-const routes = ["programs", "coaches", "pricing", "reviews", "contact"];
-const programs = ["program-1", "program-2", "program-3", "program-4"];
-const coaches = ["coach-1", "coach-2", "coach-3"];
+const routes = ["programs", "coaches", "pricing", "schedule", "visit"];
+const data = readFileSync("src/content/data.js", "utf8");
+const ids = [...data.matchAll(/id: "([a-z0-9-]+)"/g)].map((m) => m[1]);
 
-for (const route of [...routes, ...programs.map((id) => `programs/${id}`), ...coaches.map((id) => `coaches/${id}`)]) {
+const programIds = ["strength", "hypertrophy", "conditioning", "mobility", "one-to-one", "groups"];
+const coachIds = ["karim", "mariam", "salma"];
+
+for (const route of [...routes, ...programIds.map((id) => `programs/${id}`), ...coachIds.map((id) => `coaches/${id}`)]) {
   mkdirSync(`docs/${route}`, { recursive: true });
   copyFileSync("docs/index.html", `docs/${route}/index.html`);
 }
-
 copyFileSync("docs/index.html", "docs/404.html");
-console.log("route entries written");
+console.log(`docs/404.html plus ${routes.length + programIds.length + coachIds.length} route entries`);

@@ -1,38 +1,35 @@
 import { Link } from "react-router-dom";
+import Reveal from "../components/Reveal.jsx";
+import Parallax from "../motion/Parallax.jsx";
+import { COACHES } from "../content/data.js";
 import { useLang } from "../hooks/useLang.jsx";
 import { usePageTitle } from "../hooks/usePageTitle.js";
-import Reveal from "../components/Reveal.jsx";
-
-const base = import.meta.env.BASE_URL;
 
 export default function Coaches() {
   const { t } = useLang();
-  usePageTitle(t.nav.coaches);
-
+  usePageTitle(t.coaches.eyebrow);
   return (
-    <main id="main" className="page">
-      <div className="wrap">
-        <header className="page__head">
-          <p className="mono">{t.coaches.index}</p>
-          <h1>{t.coaches.title}</h1>
-          <p className="page__lead">{t.coaches.subtitle}</p>
-        </header>
-        <div className="team">
-          {t.coaches.items.map((coach) => (
-            <Reveal key={coach.id} className="team__item">
-              <Link to={`/coaches/${coach.id}`} className="team__link">
-                <img src={base + coach.image} alt={coach.name} />
-                <div>
-                  <p className="team__name">{coach.name}</p>
-                  <p className="team__role">{coach.role}</p>
-                  <p className="team__bio">{coach.bio}</p>
-                  <p className="team__tags mono">{coach.tags.join(" · ")}</p>
-                </div>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
+    <div className="page">
+      <header className="page__head container">
+        <p className="eyebrow">{t.coaches.eyebrow}</p>
+        <h1>{t.coaches.title}</h1>
+        <p className="page__line">{t.coaches.line}</p>
+      </header>
+
+      <div className="container coachlist">
+        {COACHES.map((coach, i) => (
+          <Reveal key={coach.id} delay={i * 70} className="coachrow">
+            <Link to={`/coaches/${coach.id}`} className="coachrow__link">
+              <Parallax className="coachrow__photo" shift={60}><img src={coach.photo} alt="" loading="lazy" /></Parallax>
+              <span className="coachrow__body">
+                <strong>{t.coaches.names[coach.id]}</strong>
+                <small>{t.coaches.role[coach.id]}</small>
+                <p>{t.coaches.bio[coach.id]}</p>
+              </span>
+            </Link>
+          </Reveal>
+        ))}
       </div>
-    </main>
+    </div>
   );
 }

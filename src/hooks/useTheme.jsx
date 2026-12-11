@@ -15,11 +15,7 @@ export function ThemeProvider({ children }) {
   }, [theme]);
 
   const value = useMemo(
-    () => ({
-      theme,
-      isDark: theme === "dark",
-      toggle: () => setTheme((t) => (t === "dark" ? "light" : "dark")),
-    }),
+    () => ({ theme, isDark: theme === "dark", toggle: () => setTheme((t) => (t === "dark" ? "light" : "dark")) }),
     [theme]
   );
 

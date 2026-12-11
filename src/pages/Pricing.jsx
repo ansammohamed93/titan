@@ -1,40 +1,36 @@
 import { Link } from "react-router-dom";
+import Reveal from "../components/Reveal.jsx";
+import { PLANS } from "../content/data.js";
 import { useLang } from "../hooks/useLang.jsx";
 import { usePageTitle } from "../hooks/usePageTitle.js";
 
 export default function Pricing() {
   const { t } = useLang();
-  usePageTitle(t.nav.pricing);
-
+  usePageTitle(t.pages.pricing.title);
   return (
-    <main id="main" className="page">
-      <div className="wrap">
-        <header className="page__head">
-          <p className="mono">{t.pricing.index}</p>
-          <h1>{t.pricing.title}</h1>
-          <p className="page__lead">{t.pricing.subtitle}</p>
-        </header>
-        <div className="plans">
-          {t.pricing.items.map((plan, i) => (
-            <div key={plan.name} className={i === 1 ? "plan is-pop" : "plan"}>
-              {i === 1 && <p className="plan__badge mono">{t.pricing.popular}</p>}
-              <p className="plan__name">{plan.name}</p>
-              <p className="plan__price">
-                {plan.price}
-                <span className="mono"> {t.common.currency} / {t.pricing.period}</span>
-              </p>
-              <p className="plan__desc">{plan.desc}</p>
-              <ul className="plan__list">
-                {plan.features.map((f) => (
-                  <li key={f}>{f}</li>
-                ))}
-              </ul>
-              <Link to="/contact" className={i === 1 ? "plan__cta btn" : "plan__cta btn btn--plain"}>{plan.cta}</Link>
-            </div>
-          ))}
-        </div>
-        <p className="page__note mono">{t.pricing.note}</p>
+    <div className="page">
+      <header className="page__head container">
+        <p className="eyebrow">{t.pricing.eyebrow}</p>
+        <h1>{t.pages.pricing.title}</h1>
+        <p className="page__line">{t.pages.pricing.line}</p>
+      </header>
+
+      <div className="container pricing__grid">
+        {PLANS.map((plan, i) => {
+          const item = t.pricing.plans[plan.id];
+          return (
+            <Reveal key={plan.id} delay={i * 70} className={`plan-card ${plan.popular ? "is-pop" : ""}`}>
+              {plan.popular && <span className="plan-card__badge">{t.pricing.popular}</span>}
+              <p className="plan-card__name">{item.name}</p>
+              <p className="plan-card__price">{plan.price}<span>{t.common.currency} / {t.pricing.period}</span></p>
+              <p className="plan-card__desc">{item.desc}</p>
+              <ul className="plan-card__list">{item.features.map((f) => <li key={f}>{f}</li>)}</ul>
+              <Link className={`btn ${plan.popular ? "btn--volt" : "btn--ghost"}`} to="/visit">{t.pricing.cta}</Link>
+            </Reveal>
+          );
+        })}
       </div>
-    </main>
+      <p className="container pricing__note">{t.pricing.note}</p>
+    </div>
   );
 }

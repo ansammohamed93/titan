@@ -1,0 +1,6 @@
+.ticker {
+  background: var(--volt); color: var(--volt-ink);
+  padding-block: 12px; overflow: hidden;
+  font-family: var(--font-mono); font-size: .8rem; letter-spacing: .16em; text-transform: uppercase;
+  border-block: 1px solid rgba(0, 0, 0, .12);
+}

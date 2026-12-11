@@ -1,32 +1,40 @@
 import { Link } from "react-router-dom";
+import Reveal from "../components/Reveal.jsx";
+import Parallax from "../motion/Parallax.jsx";
+import { PROGRAMS } from "../content/data.js";
 import { useLang } from "../hooks/useLang.jsx";
 import { usePageTitle } from "../hooks/usePageTitle.js";
 
 export default function Programs() {
   const { t } = useLang();
-  usePageTitle(t.nav.programs);
-
+  usePageTitle(t.programs.eyebrow);
   return (
-    <main id="main" className="page">
-      <div className="wrap">
-        <header className="page__head">
-          <p className="mono">{t.programs.index}</p>
-          <h1>{t.programs.title}</h1>
-          <p className="page__lead">{t.programs.subtitle}</p>
-        </header>
-        <ul className="rows">
-          {t.programs.items.map((item, i) => (
-            <li key={item.id} className="row">
-              <Link to={`/programs/${item.id}`} className="row__link">
-                <span className="row__num mono">{String(i + 1).padStart(2, "0")}</span>
-                <span className="row__title">{item.title}</span>
-                <span className="row__meta mono">{item.meta}</span>
-                <span className="row__arrow" aria-hidden="true">↗</span>
+    <div className="page">
+      <header className="page__head container">
+        <p className="eyebrow">{t.programs.eyebrow}</p>
+        <h1>{t.programs.title}</h1>
+        <p className="page__line">{t.programs.line}</p>
+      </header>
+
+      <div className="container proglist">
+        {PROGRAMS.map((p, i) => {
+          const item = t.programs.items[p.id];
+          return (
+            <Reveal key={p.id} delay={i * 60} className="progrow">
+              <Link to={`/programs/${p.id}`} className="progrow__link">
+                <Parallax className="progrow__photo" shift={50}><img src={p.photo} alt="" loading="lazy" /></Parallax>
+                <span className="progrow__body">
+                  <span className="progrow__num">{String(i + 1).padStart(2, "0")}</span>
+                  <strong>{item.name}</strong>
+                  <small>{item.line}</small>
+                  <span className="progrow__meta">{item.meta}</span>
+                </span>
+                <span className="progrow__arrow" aria-hidden="true">↗</span>
               </Link>
-            </li>
-          ))}
-        </ul>
+            </Reveal>
+          );
+        })}
       </div>
-    </main>
+    </div>
   );
 }

@@ -1,0 +1,17 @@
+.schedule__head { max-width: 44ch; margin-block-end: 20px; }
+.schedule__head h2 { margin-block: 14px 10px; }
+.schedule__line { color: var(--muted); }
+.schedule__filters { display: flex; flex-wrap: wrap; gap: 8px; margin-block-end: 18px; }
+.timetable { display: grid; border-block-start: 1px solid var(--line-2); }
+.timetable__head, .timetable__row { display: grid; grid-template-columns: 92px repeat(7, 1fr); gap: 6px; align-items: stretch; }
+.timetable__head { padding-block: 10px; border-block-end: 1px solid var(--line); font-family: var(--font-mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.timetable__row { border-block-end: 1px solid var(--line); }
+.timetable__slot { display: grid; place-items: center start; font-family: var(--font-mono); font-size: .7rem; color: var(--muted); padding-block: 14px; }
+.timetable__cell { display: grid; place-items: center; padding: 14px 8px; font-size: .82rem; color: var(--muted); border-inline-start: 1px solid var(--line); text-align: center; transition: opacity .25s var(--ease), background-color .25s var(--ease); }
+.timetable__cell.has { color: var(--text); font-weight: 600; background: color-mix(in srgb, var(--volt) 8%, transparent); }
+.timetable__cell.is-dim { opacity: .22; }
+.timetable--wide .timetable__row { min-height: 96px; }
+@media (max-width: 860px) {
+  .timetable { overflow-x: auto; }
+  .timetable__head, .timetable__row { grid-template-columns: 76px repeat(7, minmax(86px, 1fr)); min-width: 720px; }
+}

@@ -1,0 +1,21 @@
+.session__head { max-width: 40ch; margin-block-end: clamp(30px, 4vw, 56px); }
+.session__head h2 { margin-block: 14px 10px; }
+.session__line { color: var(--muted); }
+
+.session__track { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 2.4vw, 34px); padding-block-start: 30px; }
+.session__track::before { content: ""; position: absolute; inset-block-start: 5px; inset-inline: 0; height: 1px; background: var(--line-2); }
+.session__fill { position: absolute; inset-block-start: 5px; inset-inline-start: 0; height: 1px; background: var(--volt); width: clamp(0%, calc((var(--v, 0) - .12) * 150%), 100%); transition: width .15s linear; }
+.step { display: grid; gap: 6px; align-content: start; opacity: clamp(.35, calc(var(--v, 0) * 2.2 - var(--i, 0) * .1), 1); }
+.step--0 { --i: 0; } .step--1 { --i: 1; } .step--2 { --i: 2; } .step--3 { --i: 3; }
+.step__dot { width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 2px solid var(--line-2); margin-block-start: -35px; }
+.step__time { font-family: var(--font-mono); font-size: .74rem; color: var(--accent); }
+.step strong { font-family: var(--font-display); font-size: clamp(1.05rem, 1.7vw, 1.35rem); font-weight: 900; }
+[lang="en"] .step strong { font-weight: 400; text-transform: uppercase; }
+.step small { color: var(--muted); font-size: .86rem; }
+@media (max-width: 820px) {
+  .session__track { grid-template-columns: 1fr; gap: 22px; }
+  .session__track::before, .session__fill { display: none; }
+  .step { grid-template-columns: 46px 1fr; gap: 4px 12px; }
+  .step__dot { display: none; }
+  .step__time { grid-row: span 2; }
+}

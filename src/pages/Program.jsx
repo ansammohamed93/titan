@@ -1,38 +1,57 @@
 import { Link, useParams } from "react-router-dom";
+import Reveal from "../components/Reveal.jsx";
+import { COACHES, PROGRAMS, SITE } from "../content/data.js";
+import { PAGES } from "../content/program-pages.js";
 import { useLang } from "../hooks/useLang.jsx";
 import { usePageTitle } from "../hooks/usePageTitle.js";
 
 export default function Program() {
-  const { t } = useLang();
+  const { t, isAr } = useLang();
   const { id } = useParams();
-  const item = t.programs.items.find((p) => p.id === id) || t.programs.items[0];
-  usePageTitle(item.title);
-  const others = t.programs.items.filter((p) => p.id !== item.id).slice(0, 3);
+  const program = PROGRAMS.find((p) => p.id === id) || PROGRAMS[0];
+  const item = t.programs.items[program.id];
+  const page = (isAr ? PAGES.ar : PAGES.en)[program.id];
+  const coach = COACHES.find((c) => c.id === page.coach);
+  usePageTitle(item.name);
 
   return (
-    <main id="main" className="page">
-      <div className="wrap">
-        <p className="crumb mono">
-          <Link to="/programs">{t.nav.programs}</Link> / {item.title}
-        </p>
-        <header className="page__head">
-          <h1>{item.title}</h1>
-          <p className="mono page__meta">{item.meta}</p>
-          <p className="page__lead">{item.text}</p>
-          <Link to="/contact" className="btn">{t.common.join}</Link>
-        </header>
+    <div className="page">
+      <header className="detail">
+        <img className="detail__bg" src={program.photo} alt="" />
+        <div className="container detail__in">
+          <Link className="backlink" to="/programs">← {t.pages.program.back}</Link>
+          <h1>{item.name}</h1>
+          <p className="detail__line">{item.line}</p>
+          <p className="detail__meta">{item.meta}</p>
+        </div>
+      </header>
 
-        <section className="also">
-          <div className="also__grid">
-            {others.map((other) => (
-              <Link key={other.id} to={`/programs/${other.id}`} className="also__card">
-                <p className="also__title">{other.title}</p>
-                <p className="also__meta mono">{other.meta}</p>
-              </Link>
-            ))}
-          </div>
-        </section>
+      <div className="container detail__body">
+        <Reveal className="detail__col">
+          <h2>{t.pages.program.inside}</h2>
+          <ul className="ticks">
+            {page.points.map((p) => <li key={p}>{p}</li>)}
+          </ul>
+        </Reveal>
+
+        <Reveal delay={90} className="detail__col">
+          <h2>{t.pages.program.split}</h2>
+          <ol className="split">
+            {page.split.map((row) => <li key={row}>{row}</li>)}
+          </ol>
+        </Reveal>
       </div>
-    </main>
+
+      <div className="container detail__foot">
+        <Link to={`/coaches/${coach.id}`} className="coachlink">
+          <img src={coach.photo} alt="" loading="lazy" />
+          <span>
+            <small>{t.pages.program.coach}</small>
+            <strong>{t.coaches.names[coach.id]}</strong>
+          </span>
+        </Link>
+        <a className="btn btn--volt" href={`${SITE.order}${encodeURIComponent(t.join.waText)}`} target="_blank" rel="noreferrer">{t.pages.program.cta}</a>
+      </div>
+    </div>
   );
 }
