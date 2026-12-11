@@ -29,7 +29,7 @@ export const PLANS = [
   { id: "private", price: "4,800", popular: false },
 ];
 
-// الجدول: ٣ فترات في اليوم، وكل خلية برنامج أو فراغ.
+// الجدول: 3 فترات في اليوم، وكل خلية برنامج أو فراغ.
 export const SLOTS = ["morning", "noon", "evening"];
 export const DAYS = ["sat", "sun", "mon", "tue", "wed", "thu", "fri"];
 

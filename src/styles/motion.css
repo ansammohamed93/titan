@@ -9,7 +9,7 @@
 .words__mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding-block-end: .06em; }
 .words__word { display: inline-block; transform: translate3d(0, 110%, 0); animation: wordUp .85s var(--ease-out) forwards; animation-delay: var(--step, 0ms); }
 @keyframes wordUp { to { transform: translate3d(0, 0, 0); } }
-.words__mask:not(:last-child)::after { content: " "; }
+.words__mask:not(:last-child)::after { content: "\00a0"; }
 
 .marquee { overflow: clip; direction: ltr; }
 .marquee__track { display: flex; width: max-content; will-change: transform; animation: marqueeRun var(--speed, 34s) linear infinite; }
